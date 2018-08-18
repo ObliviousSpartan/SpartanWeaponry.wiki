@@ -1,5 +1,5 @@
 # Welcome to the Spartan Weaponry API wiki!
 
-At the moment the only thing that lives here is a tutorial on how to use the API
+Learn to use the API by clicking on the page link below:
 
 [https://github.com/ObliviousSpartan/SpartanWeaponry-API/wiki/API-Usage-Tutorial](https://github.com/ObliviousSpartan/SpartanWeaponry-API/wiki/API-Usage-Tutorial)
