@@ -52,7 +52,11 @@ The extended tool material class is required because it allows Forge OreDictiona
 
 To make your own extended tool material, all you need to do is instantiate the material somewhere in your mod. It is recommended to place it in the class where you initialize your items. For example:
 
-    public static ToolMaterialEx materialEnderium = new ToolMaterialEx("enderium", "ingotEnderium", Reference.ModID, 0x0F6363, 0x107272, 4, 2048, 7.5f, 8.0f, 18);
+    @EventBusSubscriber
+    public class YourModItems
+    {
+        public static ToolMaterialEx materialEnderium = new ToolMaterialEx("enderium", "ingotEnderium", Reference.ModID, 0x0F6363, 0x107272, 4, 2048, 7.5f, 8.0f, 18);
+    }
 
 The first argument here is the name of the material, in a  `String`. This is used to find localization keys for the material.
 
@@ -76,4 +80,82 @@ Once you've done this, you will need to add language localization keys so Sparta
 Replace "spartanweaponryaddontest" with your mod's Mod ID, and replace "enderium" with your material name, as well as "ingotEnderium" with the OreDictionary entry specified in your material.
 
 ### Step 2 Creating a weapon
-(Coming soon)
+Now, in your item registration class, where items are registered, you can now create a Spartan Weaponry weapon using your custom material! Create a blank item instance there.
+
+    @EventBusSubscriber
+    public class YourModItems
+    {
+        public static ToolMaterialEx materialEnderium = new ToolMaterialEx("enderium", "ingotEnderium", Reference.ModID, 0x0F6363, 0x107272, 4, 2048, 7.5f, 8.0f, 18);
+    
+        public static Item daggerEnderium = null;
+    }
+
+Now, in your item registration event function in the same class, instantiate the weapon using the appropriate functions provided by the Spartan Weaponry API!
+
+    @EventBusSubscriber
+    public class YourModItems
+    {
+        public static ToolMaterialEx materialEnderium = new ToolMaterialEx("enderium", "ingotEnderium", Reference.ModID, 0x0F6363, 0x107272, 4, 2048, 7.5f, 8.0f, 18);
+    
+        public static Item daggerEnderium = null;
+
+        @SubscribeEvent
+        public static void onItemRegisterEvent(RegistryEvent.Register<Item> ev)
+        {
+            IForgeRegistry<Item> reg = ev.getRegistry();
+
+            daggerEnderium = SpartanWeaponryAPI.createDagger(materialEnderium, Reference.ModID, DamageHelper.getDamage(WeaponType.DAGGER, materialEnderium.getAttackDamage()), CreativeTabsSWAT.Tab_SWAT);
+            
+            // Null-check to ensure that the weapon is enabled.
+            if(daggerEnderium != null)
+                reg.register(daggerEnderium);
+        }
+    }
+
+The first argument is for the `ToolMaterialEx` class that was made earlier.
+
+The second argument is for your mod's Mod ID, in a `String`
+
+The third argument is for the damage of the weapon, in a `float`. In this example, we are using an API function `DamageHelper.getDamage()` to get the appropriate damage for the weapon, passing in the weapon type, and the base damage as arguments.
+
+The fourth argument is which Creative Tab to place the created item.
+
+The fifth argument (not shown; optional) is for adding any new Weapon Properties to the weapon that is specific to that material. This allows the weapon to have custom behaviour.
+
+
+After all this, you will need to register the item in the same class, then register the item model using the usual methods. You will also need to add your own item model and recipe files, which this tutorial will not cover.
+
+Repeat adding as many weapons as you wish with this method.
+
+**IMPORTANT:** If the weapon type is disabled in the Spartan Weaponry configuration file, this will result in the API returning a null item! Make sure to null-check any created weapons before registering them proper!
+
+### Item Models
+If you want to use the colour tinting system provided by the Spartan Weaponry API, feel free to download and use these item models with your weapons: [https://drive.google.com/open?id=1kHxiG4Uc6jffUChlwDSW3n321hgIrgZz](https://drive.google.com/open?id=1kHxiG4Uc6jffUChlwDSW3n321hgIrgZz)
+
+NOTE: If you are renaming these files, make sure to edit the main "longbow_custom.json" and "crossbow_custom.json" files and search for instances of "yourmodid" and replace them with your Mod Id, and point the references to the correct files for the overrides.
+
+### Using the Colour Tinting System
+If you wish to use the colour tinting function provided by the Spartan Weaponry API, then call the following method in your item registration event after all the weapons have been registered:
+
+    SpartanWeaponryAPI.registerColourHandler(Item... items)
+
+You can place all the items you need to call the colour tinting system for using just one call. 
+
+This will tell Spartan Weaponry that these items need to use the colour tints provided in the `ToolMaterialEx` class to tint the items.
+
+### Does your addon mod require Spartan Weaponry? Or is it optional?
+If Spartan Weaponry is required to run your addon mod altogether, make sure to add this to your dependencies `String` in your `@Mod()` annotation on your main mod file
+
+    dependencies = "required-after:spartanweaponry@[beta 1.2.0]"
+
+If Spartan Weaponry is an optional dependency for your mod, make sure to encase any item registration calls in the following:
+
+    if(Loader.isLoaded("spartanweaponry")
+
+That includes the ToolMaterialEx declaration, which you will need to move in to the item registration event.
+Also you will need to add this dependency as well:
+
+    dependencies = "after:spartanweaponry@[beta 1.2.0]"
+
+### Conclusion
+That should be all you need to do to begin creating Spartan Weaponry weapons using your own materials! Have fun!
