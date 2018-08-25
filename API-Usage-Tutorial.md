@@ -155,7 +155,7 @@ If Spartan Weaponry is an optional dependency for your mod, make sure to encase 
 That includes the ToolMaterialEx declaration, which you will need to move in to the item registration event.
 Also you will need to add this dependency as well:
 
-    dependencies = "after:spartanweaponry@[beta 1.2.0]"
+    dependencies = "after:spartanweaponry"
 
 ### Conclusion
 That should be all you need to do to begin creating Spartan Weaponry weapons using your own materials! Have fun!
