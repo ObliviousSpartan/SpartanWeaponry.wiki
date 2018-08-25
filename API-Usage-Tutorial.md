@@ -64,7 +64,7 @@ The second argument is the OreDictionary entry for the material required to repa
 
 The third argument is simply the addon mod's Mod ID, in a `String`.
 
-The fourth and fifth arguments are `int` arguments for when you use the API's colour tinting system for your weapon Item Models. They are displayed in hexadecimal here for simple colour picking using an Image Editor of your choice.
+The fourth and fifth arguments are `int` arguments for when you use the API's colour tinting system for your weapon Item Models. They are displayed in hexadecimal here for simple colour picking using an Image Editor of your choice. Shown below is GIMP's colour picker. Use the HMTL notation for the hexadecimal version, while adding '0x' in front of it for the colour arguments.
 
 ![](https://imgur.com/XwFrGKy.png)
 
