@@ -7,9 +7,9 @@ You will need to know how to make a basic mod with Items at the very least.
 In order to use the Spartan Weaponry API in your mod, you will need to do the following:
 * Have your modding IDE set up. I will not cover this as you should know how to do this already.
 * Download the API source from here: [https://github.com/ObliviousSpartan/SpartanWeaponry-API/archive/master.zip](https://github.com/ObliviousSpartan/SpartanWeaponry-API/archive/master.zip)
-* Download the current version of the mod from here: [https://minecraft.curseforge.com/projects/spartan-weaponry](https://minecraft.curseforge.com/projects/spartan-weaponry)
+* Download the latest version of the mod from here: [https://minecraft.curseforge.com/projects/spartan-weaponry](https://minecraft.curseforge.com/projects/spartan-weaponry)
 
-NOTE: Currently only version "beta-1.2.0" of Spartan Weaponry supports the API. Any older versions do not!
+NOTE: Currently only version "beta-1.2.0" and above of Spartan Weaponry supports the API. Any older versions do not!
 
 ## Installation
 ### Step 1
@@ -25,6 +25,8 @@ NOTE: Currently only version "beta-1.2.0" of Spartan Weaponry supports the API. 
 Place the Spartan Weaponry mod *.jar in your working folder for testing your addon out. Place it in "run/mods".
 
 ![](https://imgur.com/stYWdZd.png)
+
+**(Recommended)** Always use the latest version of the API and the mod, since it contains the latest functionality for the API. Check regularly on this GitHub repository and the mod's CurseForge page.
 
 ### Step 3 
 (For the recommended installation method only. If you are using the alternative installation method, you can safely skip this step)
@@ -146,7 +148,7 @@ This will tell Spartan Weaponry that these items need to use the colour tints pr
 ### Does your addon mod require Spartan Weaponry? Or is it optional?
 If Spartan Weaponry is required to run your addon mod altogether, make sure to add this to your dependencies `String` in your `@Mod()` annotation on your main mod file
 
-    dependencies = "required-after:spartanweaponry@[beta 1.2.0]"
+    dependencies = "required-after:spartanweaponry@[beta 1.2.0,)"
 
 If Spartan Weaponry is an optional dependency for your mod, make sure to encase any item registration calls in the following:
 
@@ -155,7 +157,7 @@ If Spartan Weaponry is an optional dependency for your mod, make sure to encase 
 That includes the ToolMaterialEx declaration, which you will need to move in to the item registration event.
 Also you will need to add this dependency as well:
 
-    dependencies = "after:spartanweaponry"
+    dependencies = "after:spartanweaponry@[beta 1.2.0,)"
 
 ### Conclusion
 That should be all you need to do to begin creating Spartan Weaponry weapons using your own materials! Have fun!
