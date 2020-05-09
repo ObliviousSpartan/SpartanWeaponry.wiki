@@ -1,6 +1,7 @@
-# API Usage Tutorial
+# API Usage Tutorial (1.12.2)
+This tutorial is useable only in the 1.12.2 version of Spartan Weaponry. The 1.14.4 version of the API is still being worked on! (as of 10th May 2020)
 
-### Knowledge Required
+## Knowledge Required
 You will need to know how to make a basic mod with Items at the very least.
 
 ## Preparation
@@ -13,13 +14,9 @@ NOTE: Currently only version "beta-1.2.0" and above of Spartan Weaponry supports
 
 ## Installation
 ### Step 1
-* **(Recommended)** Unzip and place the API in a folder separate to your main source code, in "src/api/java". Using this method means the API class files will not be built into your mod.
+* Unzip and place the API in a folder separate to your main source code, in "src/api/java". Using this method means the API class files will not be built into your mod.
 
 ![](https://imgur.com/IhUrYG4.png)
-
-* Alternatively, Unzip and place the API either in the java source folder of your mod development environment, in "src/main/java/". This method includes the API in your mod *.jar file when you build it.
-
-![](https://imgur.com/OR0dK93.png)
 
 ### Step 2
 Place the Spartan Weaponry mod *.jar in your working folder for testing your addon out. Place it in "run/mods".
@@ -29,8 +26,6 @@ Place the Spartan Weaponry mod *.jar in your working folder for testing your add
 **(Recommended)** Always use the latest version of the API and the mod, since it contains the latest functionality for the API. Check regularly on this GitHub repository and the mod's CurseForge page.
 
 ### Step 3 
-(For the recommended installation method only. If you are using the alternative installation method, you can safely skip this step)
-
 Now run your IDE of choice (I'll use Eclipse for this tutorial). Now you won't be able to do anything with the API yet because the IDE doesn't know that the API source should be treated as such. All you need to do is right click your main
 project, and select "New->Source Folder".
 
@@ -106,7 +101,7 @@ Now, in your item registration event function in the same class, instantiate the
         {
             IForgeRegistry<Item> reg = ev.getRegistry();
 
-            daggerEnderium = SpartanWeaponryAPI.createDagger(materialEnderium, Reference.ModID, DamageHelper.getDamage(WeaponType.DAGGER, materialEnderium.getAttackDamage()), CreativeTabsSWAT.Tab_SWAT);
+            daggerEnderium = SpartanWeaponryAPI.createDagger(materialEnderium, Reference.ModID, CreativeTabsSWAT.Tab_SWAT);
             
             // Null-check to ensure that the weapon is enabled.
             if(daggerEnderium != null)
@@ -118,18 +113,16 @@ The first argument is for the `ToolMaterialEx` class that was made earlier.
 
 The second argument is for your mod's Mod ID, in a `String`
 
-The third argument is for the damage of the weapon, in a `float`. In this example, we are using an API function `DamageHelper.getDamage()` to get the appropriate damage for the weapon, passing in the weapon type, and the base damage as arguments.
+The third argument is which Creative Tab to place the created item.
 
-The fourth argument is which Creative Tab to place the created item.
-
-The fifth argument (not shown; optional) is for adding any new Weapon Properties to the weapon that is specific to that material. This allows the weapon to have custom behaviour.
+The fourth argument (not shown; optional) is for adding any new Weapon Properties to the weapon that is specific to that material. This allows the weapon to have custom behaviour.
 
 
 After all this, you will need to register the item in the same class, then register the item model using the usual methods. You will also need to add your own item model and recipe files, which this tutorial will not cover.
 
 Repeat adding as many weapons as you wish with this method.
 
-**IMPORTANT:** If the weapon type is disabled in the Spartan Weaponry configuration file, this will result in the API returning a null item! Make sure to null-check any created weapons before registering them proper!
+**(IMPORTANT)** If the weapon type is disabled in the Spartan Weaponry configuration file, this will result in the API returning a null item! Make sure to null-check any created weapons before registering them proper!
 
 ### Item Models
 If you want to use the colour tinting system provided by the Spartan Weaponry API, feel free to download and use these item models with your weapons: [https://drive.google.com/open?id=1kHxiG4Uc6jffUChlwDSW3n321hgIrgZz](https://drive.google.com/open?id=1kHxiG4Uc6jffUChlwDSW3n321hgIrgZz)
