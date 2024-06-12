@@ -21,7 +21,7 @@ For example, the tag below if overriding `spartanweaponry:greatsword` will repla
       ]
     }
 
-Find the values for the Weapon Trait types here: {URL here}
+Find the values for the Weapon Trait types here: [https://github.com/ObliviousSpartan/SpartanWeaponry/wiki/Weapon-Trait-Registry-Names](https://github.com/ObliviousSpartan/SpartanWeaponry/wiki/Weapon-Trait-Registry-Names)
 
 ## Restrictions
 Traits can be any combination of four types: Melee, Ranged, Throwing and Action.
